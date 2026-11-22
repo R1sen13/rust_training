@@ -1,3 +1,5 @@
+use std::io;
+
 #[derive(Debug, Clone, Copy)]
 enum Direction {
     Up,
@@ -120,7 +122,7 @@ impl Player {
                 true
             },
             Action::Move(direction) => {
-                let position: Position = self.try_move(direction, map);
+                let position = self.try_move(direction, map);
                 println!("Moved: {:?}", position);
                 true
             },
@@ -145,6 +147,33 @@ fn start_game() -> Game {
     }
 }
 
+fn get_action() -> Action {
+    let mut input = String::new();
+
+    println!("w/a/s/d - move, q - quit, space - wait");
+    println!("Please input the following action: ");
+
+    io::stdin()
+        .read_line(&mut input)
+        .unwrap();
+
+    match input.trim() {
+        "q" => Action::Quit,
+        "w" => Action::Move(Direction::Up),
+        "s" => Action::Move(Direction::Down),
+        "a" => Action::Move(Direction::Left),
+        "d" => Action::Move(Direction::Right),
+        " " => Action::Wait,
+        _ => Action::Wait,
+    }
+
+}
+
 fn main() {
-    let Game { map, player } = start_game();
+    let Game { map, mut player } = start_game();
+
+    loop {
+        let action: Action = get_action();
+        player.apply_action(action, &map);
+    }
 }
