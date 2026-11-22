@@ -74,23 +74,23 @@ impl Player {
             Direction::Right => current_position.x += 1
         }
 
-        if (!map.contains(&current_position)) {
-            return  MoveResult::Blocked(current_position);
+        if !map.contains(&current_position) {
+            MoveResult::Blocked(current_position)
+        } else {
+            self.position = current_position;
+
+            MoveResult::Moved(current_position)
         }
-
-        self.move_by(direction);
-
-        return MoveResult::Moved(current_position);
     }
 
     fn take_damage(&mut self, damage: u32) -> DamageResult {
-        return if self.health == 0 {
+        if self.health == 0 {
             DamageResult::Died
         } else {
             let previous = self.health;
             self.health = if damage >= self.health { 0 } else { self.health - damage };
             let current = self.health;
-            return if current == 0 {
+            if current == 0 {
                 DamageResult::Died
             } else {
                 DamageResult::Damaged { previous, current }
@@ -122,7 +122,7 @@ fn main() {
         health: 20,
     };
 
-    let mut map = Map {
+    let map = Map {
         width: 800,
         height: 600,
     };
