@@ -120,7 +120,7 @@ impl Player {
                 true
             },
             Action::Move(direction) => {
-                let position = self.try_move(direction, map);
+                let position: Position = self.try_move(direction, map);
                 println!("Moved: {:?}", position);
                 true
             },
