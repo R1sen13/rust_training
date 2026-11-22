@@ -7,6 +7,12 @@ enum Direction {
 }
 
 #[derive(Debug, Clone, Copy)]
+struct Game {
+    map: Map,
+    player: Player,
+}
+
+#[derive(Debug, Clone, Copy)]
 enum Action {
     Wait,
     Move(Direction),
@@ -31,13 +37,13 @@ struct Position {
     y: i32,
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone, Copy)]
 struct Player {
     position: Position,
     health: u32,
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone, Copy)]
 struct Map {
     width: u32,
     height: u32,
@@ -107,27 +113,38 @@ impl Player {
         self.position.y = position.y;
     }
 
-    fn apply_action(&mut self, action: Action, map: &Map) {
+    fn apply_action(&mut self, action: Action, map: &Map) -> bool {
         match action {
-            Action::Wait => println!("Health: {}\nYou are waiting", self.health),
-            Action::Move(direction) => { let position = self.try_move(direction, map); println!("Moved: {:?}", position) },
+            Action::Wait => {
+                println!("Health: {}\nYou are waiting", self.health);
+                true
+            },
+            Action::Move(direction) => {
+                let position = self.try_move(direction, map);
+                println!("Moved: {:?}", position);
+                true
+            },
             Action::Quit => { println!("Quiting..."); std::process::exit(0); },
         }
     }
 }
 
+fn start_game() -> Game {
+    Game {
+        map: Map {
+            width: 640,
+            height: 480,
+        },
+        player: Player {
+            position: Position {
+                x: 0,
+                y: 0,
+            },
+            health: 100,
+        }
+    }
+}
+
 fn main() {
-    let mut player = Player {
-        position: Position { x: 0, y: 0 },
-        health: 20,
-    };
-
-    let map = Map {
-        width: 800,
-        height: 600,
-    };
-
-    player.apply_action(Action::Move(Direction::Up), &map);
-    player.apply_action(Action::Wait, &map);
-    player.apply_action(Action::Quit, &map);
+    let Game { map, player } = start_game();
 }
