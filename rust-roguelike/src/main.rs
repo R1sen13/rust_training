@@ -1,3 +1,4 @@
+use std::io::{ Write };
 use std::io;
 
 #[derive(Debug, Clone, Copy)]
@@ -147,7 +148,19 @@ fn start_game() -> Game {
     }
 }
 
+fn mid_enter() {
+    println!("Type Enter...");
+    let mut input = String::new();
+    io::stdin().read_line(&mut input).unwrap();
+}
+
+fn clear_console() {
+    println!("\x1B[2J\x1B[1;1H");
+    io::stdout().flush().unwrap();
+}
+
 fn get_action() -> Action {
+    clear_console();
     let mut input = String::new();
 
     println!("w/a/s/d - move, q - quit, space - wait");
@@ -175,5 +188,6 @@ fn main() {
     loop {
         let action: Action = get_action();
         player.apply_action(action, &map);
+        mid_enter();
     }
 }
