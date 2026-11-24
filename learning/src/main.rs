@@ -13,9 +13,28 @@ fn calculate_sum(num1: &str, num2: &str) -> Result<i32, String> {
     Ok(arg1 + arg2)
 }
 
-fn main() {
-    match calculate_sum("    1", "2") {
-        Ok(sum) => println!("{}", sum),
-        Err(e) => println!("{}", e),
+fn find_number(arr: &[i32], target: i32) -> Option<i32> {
+    for num in arr {
+        if *num == target {
+            return Some(*num);
+        }
     }
+    None
+}
+
+fn find_positive(arr: &[i32]) -> Option<i32> {
+    for num in arr {
+        if *num > 0 {
+            return Some(*num);
+        }
+    }
+    None
+}
+
+fn main() {
+    println!("{:?}", find_number(&[1, 2, 3], 2));
+    println!("{:?}", find_number(&[1, 2, 3], 8));
+
+    println!("{:?}", find_positive(&[-5, -2, 4, 7]));
+    println!("{:?}", find_positive(&[-5, -2]));
 }
