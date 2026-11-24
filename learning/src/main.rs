@@ -4,18 +4,24 @@ mod arrays_vectors;
 mod string_str;
 mod option;
 mod result;
+mod traits;
 
-use crate::points::{unique_points, Point};
+use traits::{Film, Book, print_description, print_description_generic};
 
 fn main() {
-    let points = [
-        Point { x: 1, y: 2 },
-        Point { x: 1, y: 2 },
-        Point { x: 3, y: 4 },
-    ];
+    let book = Book {
+        title: String::from("Book"),
+        pages: 42,
+    };
 
-    let unique = unique_points(&points);
+    let film = Film {
+        title: String::from("Film"),
+        duration: 130,
+    };
 
-    println!("{unique:?}");
-    println!("{}", unique.len());
+    print_description(&film);
+    print_description(&book);
+    
+    print_description_generic(&film);
+    print_description_generic(&book);
 }
