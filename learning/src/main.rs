@@ -31,10 +31,29 @@ fn find_positive(arr: &[i32]) -> Option<i32> {
     None
 }
 
-fn main() {
-    println!("{:?}", find_number(&[1, 2, 3], 2));
-    println!("{:?}", find_number(&[1, 2, 3], 8));
 
-    println!("{:?}", find_positive(&[-5, -2, 4, 7]));
-    println!("{:?}", find_positive(&[-5, -2]));
+fn cleanup_string(input: &str) -> &str {
+   input.trim()
+}
+
+fn build_greeting(name: &str) -> String {
+    format!("Hello, {}!", name)
+}
+
+fn append_message(log: &mut String, message: &str) {
+    log.push_str(message);
+    log.push_str("\n");
+}
+
+fn main() {
+    let raw_name = "   Yegor   ";
+    let name = cleanup_string(raw_name);
+
+    let greeting = build_greeting(name);
+
+    let mut log = String::new();
+    append_message(&mut log, &greeting);
+    append_message(&mut log, "Game started");
+
+    println!("{log}");
 }
