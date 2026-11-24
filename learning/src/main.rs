@@ -1,3 +1,5 @@
+use std::collections::HashSet;
+
 fn parse_number(input: &str) -> Result<i32, String> {
     let string = input.trim().parse::<i32>();
     if string.is_err() {
@@ -79,12 +81,29 @@ fn contains_number(arr: &[i32], num: i32) -> bool {
     arr.iter().copied().any(|x| x == num)
 }
 
-fn main() {
-    let arr = [10; 3];
-    let arr_with_negatives = [10,-20,20,-42];
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+struct Point {
+    x: i32,
+    y: i32,
+}
 
-    println!("{:?}", doubled(&arr));
-    println!("{}", sum_with_iterator(&arr));
-    println!("{:?}", positive_numbers(&arr_with_negatives));
-    println!("{}", contains_number(&arr, 11));
+fn unique_points(arr: &[Point]) -> HashSet<Point> {
+    let mut set = HashSet::new();
+    for point in arr {
+        set.insert(*point);
+    }
+    set
+}
+
+fn main() {
+    let points = [
+        Point { x: 1, y: 2 },
+        Point { x: 1, y: 2 },
+        Point { x: 3, y: 4 },
+    ];
+
+    let unique = unique_points(&points);
+
+    println!("{unique:?}");
+    println!("{}", unique.len());
 }
