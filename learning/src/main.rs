@@ -63,18 +63,28 @@ fn double_elements(arr: &mut [i32]) {
     }
 }
 
+fn sum_with_iterator(arr: &[i32]) -> i32 {
+    arr.iter().copied().sum()
+}
+
+fn doubled(arr: &[i32]) -> Vec<i32> {
+    arr.iter().copied().map(|x| x * 2).collect()
+}
+
+fn positive_numbers(arr: &[i32]) -> Vec<i32> {
+    arr.iter().copied().filter(|x| *x > 0).collect()
+}
+
+fn contains_number(arr: &[i32], num: i32) -> bool {
+    arr.iter().copied().any(|x| x == num)
+}
+
 fn main() {
-    let mut arr = [10; 3];
+    let arr = [10; 3];
+    let arr_with_negatives = [10,-20,20,-42];
 
-    double_elements(&mut arr[..=1]);
-    let sum_arr = sum_elements(&arr[1..]);
-    println!("sum elements vec: {:?}", sum_arr);
-
-    let mut vec = vec![10; 3];
-    double_elements(&mut vec);
-    let sum_vec = sum_elements(&vec);
-    println!("sum elements vec: {:?}", sum_vec);
-
-    println!("{:?}", arr);
-    println!("{:?}", vec);
+    println!("{:?}", doubled(&arr));
+    println!("{}", sum_with_iterator(&arr));
+    println!("{:?}", positive_numbers(&arr_with_negatives));
+    println!("{}", contains_number(&arr, 11));
 }
