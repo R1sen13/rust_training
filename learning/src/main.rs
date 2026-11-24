@@ -49,15 +49,32 @@ fn append_message(log: &mut String, message: &str) {
     log.push_str("\n");
 }
 
+fn sum_elements(arr: &[i32]) -> i32 {
+    let mut sum = 0;
+    for num in arr {
+        sum += *num;
+    }
+    sum
+}
+
+fn double_elements(arr: &mut [i32]) {
+    for num in arr {
+        *num *= 2;
+    }
+}
+
 fn main() {
-    let raw_name = "   Yegor   ";
-    let name = cleanup_string(raw_name);
+    let mut arr = [10; 3];
 
-    let greeting = build_greeting(name);
+    double_elements(&mut arr[..=1]);
+    let sum_arr = sum_elements(&arr[1..]);
+    println!("sum elements vec: {:?}", sum_arr);
 
-    let mut log = String::new();
-    append_message(&mut log, &greeting);
-    append_message(&mut log, "Game started");
+    let mut vec = vec![10; 3];
+    double_elements(&mut vec);
+    let sum_vec = sum_elements(&vec);
+    println!("sum elements vec: {:?}", sum_vec);
 
-    println!("{log}");
+    println!("{:?}", arr);
+    println!("{:?}", vec);
 }
