@@ -8,6 +8,10 @@ mod traits;
 
 use serde::{Serialize, Deserialize};
 
+fn default_role() -> Role {
+    Role::Client
+}
+
 #[derive(Debug, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 enum Role {
@@ -20,21 +24,23 @@ enum Role {
 struct User {
     id: u32,
     email: String,
+    #[serde(default)]
     active: bool,
+    #[serde(default = "default_role")]
     role: Role,
 }
 
 fn main() -> Result<(), serde_json::Error> {
-    let user = User {
-        id: 1,
-        email: String::from("test@gmail.com"),
-        active: true,
-        role: Role::ServiceModerator,
-    };
+    let json = r#"
+    {
+        "id": 1,
+        "email": "test@gmail.com"
+    }
+    "#;
 
-    let json = serde_json::to_string_pretty(&user)?;
+    let user = serde_json::from_str::<User>(&json)?;
 
-    println!("{}", json);
+    println!("{:?}", user);
 
     Ok(())
 }
