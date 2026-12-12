@@ -6,22 +6,23 @@ mod option;
 mod result;
 mod traits;
 
-use traits::{Film, Book, print_description, print_description_generic};
+use serde::{Serialize, Deserialize};
 
-fn main() {
-    let book = Book {
-        title: String::from("Book"),
-        pages: 42,
+#[derive(Debug, Serialize, Deserialize)]
+struct User {
+    id: i32,
+    email: String,
+    active: bool,
+}
+
+fn main() -> Result<(), serde_json::Error> {
+    let user = User {
+        id: 1,
+        email: String::from("test@gmail.com"),
+        active: true,
     };
 
-    let film = Film {
-        title: String::from("Film"),
-        duration: 130,
-    };
-
-    print_description(&film);
-    print_description(&book);
-    
-    print_description_generic(&film);
-    print_description_generic(&book);
+    let json = serde_json::to_string_pretty(&user)?;
+    println!("{}", json);
+    Ok(())
 }
