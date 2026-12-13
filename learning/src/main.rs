@@ -10,6 +10,9 @@ use std::fs;
 use std::io::Error;
 use serde::{Deserialize, Serialize};
 use std::path::{Path, PathBuf};
+use std::fs::OpenOptions;
+use std::io::Write;
+
 
 #[derive(Debug, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -36,21 +39,23 @@ struct Settings {
 fn main() -> Result<(), Error> {
     let directory = PathBuf::from(".").join("shared");
 
-    let file = PathBuf::from(&directory).join("settings.json");
+    let file_path = PathBuf::from(&directory).join("settings.json");
+
+    let mut file = OpenOptions::new().create(true).append(true).open(&file_path)?;
 
     fs::create_dir_all(&directory)?;
 
-    fs::write(&file, "{}")?;
+    writeln!(file, "dwq")?;
 
     println!("{}", directory.display());
 
-    println!("{}", file.display());
-    println!("Is file: {}", file.is_file());
-    println!("Is directory: {}", file.is_dir());
-    println!("Exists: {}", file.exists());
-    println!("{:?}", file.extension());
-    println!("{:?}", file.file_name());
-    println!("{:?}", file.parent());
+    println!("{}", file_path.display());
+    println!("Is file: {}", file_path.is_file());
+    println!("Is directory: {}", file_path.is_dir());
+    println!("Exists: {}", file_path.exists());
+    println!("{:?}", file_path.extension());
+    println!("{:?}", file_path.file_name());
+    println!("{:?}", file_path.parent());
 
     Ok(())
 }
