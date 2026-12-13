@@ -6,13 +6,11 @@ mod option;
 mod result;
 mod traits;
 
-use std::fs;
 use std::io::Error;
 use serde::{Deserialize, Serialize};
-use std::path::{Path, PathBuf};
-use std::fs::OpenOptions;
-use std::io::Write;
-
+use std::fs::File;
+use std::io::{BufRead, BufReader};
+use std::path::PathBuf;
 
 #[derive(Debug, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -37,25 +35,17 @@ struct Settings {
 }
 
 fn main() -> Result<(), Error> {
-    let directory = PathBuf::from(".").join("shared");
+    let path = PathBuf::from(".").join("shared").join("settings.json");
+    let file = File::open(&path)?;
+    let reader = BufReader::new(file);
 
-    let file_path = PathBuf::from(&directory).join("settings.json");
+    for line in reader.lines() {
+        let line = line?;
 
-    let mut file = OpenOptions::new().create(true).append(true).open(&file_path)?;
-
-    fs::create_dir_all(&directory)?;
-
-    writeln!(file, "dwq")?;
-
-    println!("{}", directory.display());
-
-    println!("{}", file_path.display());
-    println!("Is file: {}", file_path.is_file());
-    println!("Is directory: {}", file_path.is_dir());
-    println!("Exists: {}", file_path.exists());
-    println!("{:?}", file_path.extension());
-    println!("{:?}", file_path.file_name());
-    println!("{:?}", file_path.parent());
+        if line.contains("ERROR") {
+            println!("{}", line);
+        }
+    }
 
     Ok(())
 }
