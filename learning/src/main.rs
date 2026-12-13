@@ -28,19 +28,23 @@ struct User {
     active: bool,
     #[serde(default = "default_role")]
     role: Role,
+    #[serde(skip_deserializing)]
+    password_hash: String,
 }
 
 fn main() -> Result<(), serde_json::Error> {
     let json = r#"
     {
         "id": 1,
-        "email": "test@gmail.com"
+        "email": "test@gmail.com",
+        "password_hash": "aefwef"
     }
     "#;
 
     let user = serde_json::from_str::<User>(&json)?;
 
     println!("{:?}", user);
+    println!("{}", user.password_hash);
 
     Ok(())
 }
