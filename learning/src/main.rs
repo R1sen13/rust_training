@@ -8,23 +8,36 @@ mod traits;
 
 use std::fs;
 use std::io::Error;
+use serde::{Deserialize, Serialize};
+
+#[derive(Debug, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum Theme {
+    Dark,
+    Light,
+}
+
+#[derive(Debug, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum Language {
+    Ru,
+    En,
+    It
+}
+
+#[derive(Debug, Serialize, Deserialize)]
+struct Settings {
+    notifications: bool,
+    theme: Theme,
+    language: Language,
+}
 
 fn main() -> Result<(), Error> {
-    fs::create_dir_all("./shared")?;
-
-    fs::write("./shared/shared.json", "asd")?;
-
-    let contents = fs::read_dir("./shared")?;
-
-    println!("{:?}", contents);
-
     let content = fs::read_to_string("./shared/shared.json")?;
 
-    println!("{}", content);
+    let settings: Settings = serde_json::from_str(&content)?;
 
-    fs::remove_file("./shared/shared.json")?;
-
-    fs::remove_dir_all("./shared")?;
+    println!("{:?}", settings);
 
     Ok(())
 }
