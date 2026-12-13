@@ -7,6 +7,7 @@ mod result;
 mod traits;
 
 use serde::{Serialize, Deserialize};
+use serde_json::Value;
 
 fn default_role() -> Role {
     Role::Client
@@ -35,16 +36,16 @@ struct User {
 fn main() -> Result<(), serde_json::Error> {
     let json = r#"
     {
-        "id": 1,
-        "email": "test@gmail.com",
-        "password_hash": "aefwef"
+        "id": "fwef",
+        "nick": "yo",
+        "age": 14
     }
     "#;
 
-    let user = serde_json::from_str::<User>(&json)?;
+    let data: Value = serde_json::from_str(json)?;
 
-    println!("{:?}", user);
-    println!("{}", user.password_hash);
+    println!("{}", data["nick"]);
+    println!("{}", data["age"]);
 
     Ok(())
 }
