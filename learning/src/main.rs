@@ -9,6 +9,7 @@ mod traits;
 use std::fs;
 use std::io::Error;
 use serde::{Deserialize, Serialize};
+use std::path::{Path, PathBuf};
 
 #[derive(Debug, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -33,11 +34,23 @@ struct Settings {
 }
 
 fn main() -> Result<(), Error> {
-    let content = fs::read_to_string("./shared/shared.json")?;
+    let directory = PathBuf::from(".").join("shared");
 
-    let settings: Settings = serde_json::from_str(&content)?;
+    let file = PathBuf::from(&directory).join("settings.json");
 
-    println!("{:?}", settings);
+    fs::create_dir_all(&directory)?;
+
+    fs::write(&file, "{}")?;
+
+    println!("{}", directory.display());
+
+    println!("{}", file.display());
+    println!("Is file: {}", file.is_file());
+    println!("Is directory: {}", file.is_dir());
+    println!("Exists: {}", file.exists());
+    println!("{:?}", file.extension());
+    println!("{:?}", file.file_name());
+    println!("{:?}", file.parent());
 
     Ok(())
 }
