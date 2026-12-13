@@ -6,46 +6,25 @@ mod option;
 mod result;
 mod traits;
 
-use serde::{Serialize, Deserialize};
-use serde_json::Value;
+use std::fs;
+use std::io::Error;
 
-fn default_role() -> Role {
-    Role::Client
-}
+fn main() -> Result<(), Error> {
+    fs::create_dir_all("./shared")?;
 
-#[derive(Debug, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-enum Role {
-    Admin,
-    Client,
-    ServiceModerator,
-}
+    fs::write("./shared/shared.json", "asd")?;
 
-#[derive(Debug, Serialize, Deserialize)]
-struct User {
-    id: u32,
-    email: String,
-    #[serde(default)]
-    active: bool,
-    #[serde(default = "default_role")]
-    role: Role,
-    #[serde(skip_deserializing)]
-    password_hash: String,
-}
+    let contents = fs::read_dir("./shared")?;
 
-fn main() -> Result<(), serde_json::Error> {
-    let json = r#"
-    {
-        "id": "fwef",
-        "nick": "yo",
-        "age": 14
-    }
-    "#;
+    println!("{:?}", contents);
 
-    let data: Value = serde_json::from_str(json)?;
+    let content = fs::read_to_string("./shared/shared.json")?;
 
-    println!("{}", data["nick"]);
-    println!("{}", data["age"]);
+    println!("{}", content);
+
+    fs::remove_file("./shared/shared.json")?;
+
+    fs::remove_dir_all("./shared")?;
 
     Ok(())
 }
